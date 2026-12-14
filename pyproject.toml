@@ -4,9 +4,21 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
     "fastapi[standard]>=0.163.1",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
     "redis>=8.2.0",
-    "sqlalchemy>=2.1.9",
+    "sqlalchemy[asyncio]>=2.1.9",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
